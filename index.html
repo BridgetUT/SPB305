@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Marketing Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '⚽🏀🏈⚾🎾';
+            position: absolute;
+            top: 50%;
+            left: -100px;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '🏆🥇🎯📊💼';
+            position: absolute;
+            top: 50%;
+            right: -100px;
+            transform: translateY(-50%);
+            font-size: 60px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(20px); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .activity-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.of-sport {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .nav-btn.through-sport {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .nav-btn.game {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .content-section {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .concept-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .example-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4ecdc4;
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-container {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .scenario-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-3px);
+            border-color: #667eea;
+        }
+
+        .scenario-card.selected-of {
+            border-color: #4ecdc4;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .scenario-card.selected-through {
+            border-color: #fa709a;
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .score {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .instructions {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 The Marketing Arena Challenge 🏆</h1>
+            <p class="subtitle">Master the Art of Marketing OF Sport vs Marketing THROUGH Sport</p>
+        </div>
+
+        <div class="activity-nav">
+            <button class="nav-btn of-sport" onclick="showSection('of-sport')">Marketing OF Sport 🏟️</button>
+            <button class="nav-btn through-sport" onclick="showSection('through-sport')">Marketing THROUGH Sport 🎯</button>
+            <button class="nav-btn game" onclick="showSection('game')">🎮 Challenge Game</button>
+        </div>
+
+        <div id="of-sport" class="content-section">
+            <div class="concept-card">
+                <h2 class="concept-title">🏟️ Marketing OF Sport</h2>
+                <p style="text-align: center; font-size: 1.1em; line-height: 1.6;">
+                    When sports organizations market themselves, their teams, events, and experiences directly to fans and consumers.
+                    <strong>The SPORT is the product!</strong>
+                </p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>🎫 Ticket Sales</h3>
+                    <p>NBA teams promoting season tickets, single-game tickets, or premium experiences</p>
+                </div>
+                <div class="example-card">
+                    <h3>📺 Broadcasting Rights</h3>
+                    <p>NFL negotiating TV deals with networks to broadcast games</p>
+                </div>
+                <div class="example-card">
+                    <h3>👕 Team Merchandise</h3>
+                    <p>Manchester United selling jerseys, scarves, and branded apparel</p>
+                </div>
+                <div class="example-card">
+                    <h3>🏆 Event Promotion</h3>
+                    <p>Olympics Committee marketing the Games to attract viewers and attendees</p>
+                </div>
+                <div class="example-card">
+                    <h3>🎪 Fan Experiences</h3>
+                    <p>MLB teams creating special theme nights and ballpark entertainment</p>
+                </div>
+                <div class="example-card">
+                    <h3>💳 Memberships</h3>
+                    <p>Gyms and fitness centers marketing their facilities and services</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="through-sport" class="content-section">
+            <div class="concept-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                <h2 class="concept-title">🎯 Marketing THROUGH Sport</h2>
+                <p style="text-align: center; font-size: 1.1em; line-height: 1.6;">
+                    When non-sports companies use sports as a vehicle to promote their own products and services.
+                    <strong>Sport is the MEDIUM, not the product!</strong>
+                </p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🥤 Coca-Cola & FIFA</h3>
+                    <p>Coke sponsoring World Cup to promote their beverages globally</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>👟 Nike Athlete Endorsements</h3>
+                    <p>Nike partnering with LeBron James to sell shoes and apparel</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🏁 Red Bull Racing</h3>
+                    <p>Energy drink company using F1 team to build brand excitement</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🏟️ Stadium Naming Rights</h3>
+                    <p>Crypto.com Arena - cryptocurrency exchange marketing through venue</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>📱 Super Bowl Commercials</h3>
+                    <p>Tech companies buying expensive ad slots during the big game</p>
+                </div>
+                <div class="example-card" style="border-left-color: #fa709a;">
+                    <h3>🚗 Formula 1 Partnerships</h3>
+                    <p>Mercedes, Ferrari using racing success to sell luxury cars</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="game" class="content-section">
+            <div class="game-container">
+                <div class="instructions">
+                    <h3>🎮 How to Play "Sort the Marketing!"</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Read each scenario carefully</li>
+                        <li>Click on scenarios to categorize them</li>
+                        <li>🏟️ Blue = Marketing OF Sport (sport is the product)</li>
+                        <li>🎯 Pink/Yellow = Marketing THROUGH Sport (using sport to sell something else)</li>
+                        <li>Try to get all 12 correct!</li>
+                    </ul>
+                </div>
+
+                <div class="timer" id="timer">Time: 0:00</div>
+                
+                <div id="scenarios-container">
+                    <!-- Scenarios will be generated here -->
+                </div>
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <button class="btn btn-primary" onclick="startGame()">🚀 Start New Game</button>
+                    <button class="btn btn-success" onclick="checkAnswers()">✅ Check My Answers</button>
+                    <button class="btn" onclick="resetGame()" style="background: #95a5a6; color: white;">🔄 Reset</button>
+                </div>
+
+                <div class="results" id="results">
+                    <div class="score" id="score">Score: 0/12</div>
+                    <div id="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gameStarted = false;
+        let startTime;
+        let timerInterval;
+        let playerAnswers = {};
+
+        const scenarios = [
+            { id: 1, text: "🎬 Disney advertising their theme parks during ESPN broadcasts", correct: "through", explanation: "Disney uses sports broadcasts to promote their non-sports product (theme parks)" },
+            { id: 2, text: "🏀 Lakers selling VIP courtside seat packages", correct: "of", explanation: "The Lakers are marketing their own sports product/experience directly" },
+            { id: 3, text: "🍕 Pizza Hut sponsoring the NCAA March Madness tournament", correct: "through", explanation: "Pizza Hut uses the basketball tournament to promote their food business" },
+            { id: 4, text: "⚾ MLB promoting their new streaming service MLB.TV", correct: "of", explanation: "MLB is marketing their own sports content and viewing service" },
+            { id: 5, text: "🚗 Toyota's partnership with Team USA Olympics", correct: "through", explanation: "Toyota uses Olympic sports to promote their car brand and values" },
+            { id: 6, text: "🏈 NFL team creating a mobile app for fan engagement", correct: "of", explanation: "The NFL team is enhancing their own sports product/fan experience" },
+            { id: 7, text: "💳 Mastercard's 'Priceless' campaign featuring golf tournaments", correct: "through", explanation: "Mastercard uses golf events to promote their financial services" },
+            { id: 8, text: "🎾 Wimbledon selling premium hospitality packages", correct: "of", explanation: "Wimbledon is marketing their own tennis tournament experience" },
+            { id: 9, text: "📱 Samsung's ads during the Super Bowl halftime show", correct: "through", explanation: "Samsung uses the football event to promote their technology products" },
+            { id: 10, text: "🏊 USA Swimming promoting their national championships", correct: "of", explanation: "USA Swimming is marketing their own sports event and competition" },
+            { id: 11, text: "☕ Starbucks creating a special cup design for March Madness", correct: "through", explanation: "Starbucks uses basketball tournament to promote their coffee products" },
+            { id: 12, text: "🏒 NHL team launching their own branded energy drink", correct: "of", explanation: "The NHL team is creating and marketing their own branded product" }
+        ];
+
+        function showSection(section) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            
+            if (section === 'game' && !gameStarted) {
+                generateScenarios();
+            }
+        }
+
+        function generateScenarios() {
+            const container = document.getElementById('scenarios-container');
+            const shuffled = [...scenarios].sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = '';
+            shuffled.forEach(scenario => {
+                const card = document.createElement('div');
+                card.className = 'scenario-card';
+                card.innerHTML = `
+                    <h4>Scenario ${scenario.id}</h4>
+                    <p>${scenario.text}</p>
+                    <small>Click to categorize: Marketing OF Sport 🏟️ or Marketing THROUGH Sport 🎯</small>
+                `;
+                card.onclick = () => selectAnswer(scenario.id, card);
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(scenarioId, card) {
+            if (!gameStarted) return;
+            
+            // Remove previous selection
+            card.classList.remove('selected-of', 'selected-through');
+            
+            // Toggle selection
+            if (playerAnswers[scenarioId] === 'of') {
+                playerAnswers[scenarioId] = 'through';
+                card.classList.add('selected-through');
+            } else if (playerAnswers[scenarioId] === 'through') {
+                delete playerAnswers[scenarioId];
+            } else {
+                playerAnswers[scenarioId] = 'of';
+                card.classList.add('selected-of');
+            }
+        }
+
+        function startGame() {
+            gameStarted = true;
+            playerAnswers = {};
+            startTime = Date.now();
+            document.getElementById('results').classList.remove('show');
+            
+            // Reset all cards
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('selected-of', 'selected-through');
+            });
+            
+            // Start timer
+            timerInterval = setInterval(updateTimer, 1000);
+            generateScenarios();
+        }
+
+        function updateTimer() {
+            if (!gameStarted) return;
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timer').textContent = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function checkAnswers() {
+            if (!gameStarted) {
+                alert('Please start a game first!');
+                return;
+            }
+            
+            clearInterval(timerInterval);
+            gameStarted = false;
+            
+            let correct = 0;
+            let feedback = '<h3>📊 Detailed Results:</h3>';
+            
+            scenarios.forEach(scenario => {
+                const userAnswer = playerAnswers[scenario.id];
+                const isCorrect = userAnswer === scenario.correct;
+                if (isCorrect) correct++;
+                
+                feedback += `
+                    <div style="margin: 15px 0; padding: 15px; border-radius: 10px; ${isCorrect ? 'background: #d4edda; border-left: 4px solid #28a745;' : 'background: #f8d7da; border-left: 4px solid #dc3545;'}">
+                        <strong>Scenario ${scenario.id}:</strong> ${isCorrect ? '✅' : '❌'}<br>
+                        ${scenario.text}<br>
+                        <em>Your answer: ${userAnswer || 'No answer'} | Correct: ${scenario.correct}</em><br>
+                        <small>${scenario.explanation}</small>
+                    </div>
+                `;
+            });
+            
+            const percentage = Math.round((correct / scenarios.length) * 100);
+            let grade = '';
+            if (percentage >= 90) grade = '🏆 Excellent!';
+            else if (percentage >= 80) grade = '🥈 Great job!';
+            else if (percentage >= 70) grade = '🥉 Good effort!';
+            else grade = '📚 Keep studying!';
+            
+            document.getElementById('score').innerHTML = `Score: ${correct}/${scenarios.length} (${percentage}%) ${grade}`;
+            document.getElementById('feedback').innerHTML = feedback;
+            document.getElementById('results').classList.add('show');
+        }
+
+        function resetGame() {
+            gameStarted = false;
+            playerAnswers = {};
+            clearInterval(timerInterval);
+            document.getElementById('timer').textContent = 'Time: 0:00';
+            document.getElementById('results').classList.remove('show');
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('selected-of', 'selected-through');
+            });
+        }
+
+        // Initialize
+        showSection('of-sport');
+    </script>
+</body>
+</html>
